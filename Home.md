@@ -20,7 +20,7 @@ Old XAML Storage:
 	</Case1>
 
 Current model:
-
+```csharp
 	public class Case1 //: AttachedPropertyStore
 	{
 		public decimal Version { get; set; }
@@ -33,7 +33,7 @@ Current model:
 		public string FirstName { get; set; }
 		public DateTime CreatedDate { get; set; }
 	}
-
+```
 Upgrade evolver:
 
 	public class Case1Evolver : ReflectionEvolver
