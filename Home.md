@@ -21,7 +21,7 @@ Old XAML Storage:
 ```
 Current model:
 ```csharp
-	public class Case1 //: AttachedPropertyStore
+	public class Case1
 	{
 		public decimal Version { get; set; }
 
@@ -35,7 +35,7 @@ Current model:
 	}
 ```
 Upgrade evolver:
-
+```csharp
 	public class Case1Evolver : ReflectionEvolver
 	{
 		public static void Upgrade_1_to_5_rename_field(dynamic state)
@@ -60,7 +60,8 @@ Upgrade evolver:
 			state.Items = null;
 		}
 	}
-
+```
 How to use it:
-
+```csharp
 	xaml = new Case1Evolver().UpgradeDatabaseXaml(_xaml);
+```
