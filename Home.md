@@ -10,4 +10,49 @@ But 90% of applications don't need SQL, they just need simple object storage and
 
 ## Quick example
 
-Lorem ipsum
+XAML Storage:
+
+	<Case1 xmlns='test' Version='1'>
+		<Case1.Items>
+			<Case1Item Name='Bob' />
+			<Case1Item Name='Alice' />
+		</Case1.Items>
+	</Case1>
+
+	public class Case1Evolver : ReflectionEvolver
+	{
+		public static void Upgrade_1_to_5_rename_field(dynamic state)
+		{
+			foreach (var item in state.Items)
+			{
+				item.FirstName = item.Name;
+				item.Name = null;
+			}
+		}
+
+		public static void Upgrade_5_to_10_add_required_field(dynamic state)
+		{
+			foreach (var item in state.Items)
+			{
+				item.CreatedDate = DateTime.UtcNow.Date;
+			}
+		}
+		public static void Upgrade_10_to_15_rename_col(dynamic state)
+		{
+			state.Items2 = state.Items;
+			state.Items = null;
+		}
+	}
+
+	public class Case1 //: AttachedPropertyStore
+	{
+		public decimal Version { get; set; }
+
+		public List<Case1Item> Items2 { get; } = new List<Case1Item>();
+	}
+
+	public class Case1Item
+	{
+		public string FirstName { get; set; }
+		public DateTime CreatedDate { get; set; }
+	}
