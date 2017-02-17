@@ -58,6 +58,7 @@ Upgrade evolver:
 				item.CreatedDate = DateTime.UtcNow.Date;
 			}
 		}
+
 		public void Upgrade_10_to_15_rename_col(dynamic state)
 		{
 			state.Items2 = state.Items;
