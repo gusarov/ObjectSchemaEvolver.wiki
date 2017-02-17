@@ -40,7 +40,7 @@ Upgrade evolver:
 ```csharp
 	public class Case1Evolver : ReflectionEvolver
 	{
-		public static void Upgrade_1_to_5_rename_field(dynamic state)
+		public void Upgrade_1_to_5_rename_field(dynamic state)
 		{
 			foreach (var item in state.Items)
 			{
@@ -49,14 +49,14 @@ Upgrade evolver:
 			}
 		}
 
-		public static void Upgrade_5_to_10_add_required_field(dynamic state)
+		public void Upgrade_5_to_10_add_required_field(dynamic state)
 		{
 			foreach (var item in state.Items)
 			{
 				item.CreatedDate = DateTime.UtcNow.Date;
 			}
 		}
-		public static void Upgrade_10_to_15_rename_col(dynamic state)
+		public void Upgrade_10_to_15_rename_col(dynamic state)
 		{
 			state.Items2 = state.Items;
 			state.Items = null;
