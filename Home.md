@@ -34,6 +34,8 @@ Current model:
 		public DateTime CreatedDate { get; set; }
 	}
 ```
+Please, note that ```Case1Item.FirstName``` is actually just ```Name``` in old XAML and ```Items2``` been ```Items```
+
 Upgrade evolver:
 ```csharp
 	public class Case1Evolver : ReflectionEvolver
