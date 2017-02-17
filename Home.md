@@ -10,7 +10,7 @@ But 90% of applications don't need SQL, they just need simple object storage and
 
 ## Quick example
 
-XAML Storage:
+Old XAML Storage:
 
 	<Case1 xmlns='test' Version='1'>
 		<Case1.Items>
@@ -18,6 +18,23 @@ XAML Storage:
 			<Case1Item Name='Alice' />
 		</Case1.Items>
 	</Case1>
+
+Current model:
+
+	public class Case1 //: AttachedPropertyStore
+	{
+		public decimal Version { get; set; }
+
+		public List<Case1Item> Items2 { get; } = new List<Case1Item>();
+	}
+
+	public class Case1Item
+	{
+		public string FirstName { get; set; }
+		public DateTime CreatedDate { get; set; }
+	}
+
+Upgrade evolver:
 
 	public class Case1Evolver : ReflectionEvolver
 	{
@@ -44,15 +61,6 @@ XAML Storage:
 		}
 	}
 
-	public class Case1 //: AttachedPropertyStore
-	{
-		public decimal Version { get; set; }
+How to use it:
 
-		public List<Case1Item> Items2 { get; } = new List<Case1Item>();
-	}
-
-	public class Case1Item
-	{
-		public string FirstName { get; set; }
-		public DateTime CreatedDate { get; set; }
-	}
+	xaml = new Case1Evolver().UpgradeDatabaseXaml(_xaml);
