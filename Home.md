@@ -11,14 +11,14 @@ But 90% of applications don't need SQL, they just need simple object storage and
 ## Quick example
 
 Old XAML Storage:
-
+```xaml
 	<Case1 xmlns='test' Version='1'>
 		<Case1.Items>
 			<Case1Item Name='Bob' />
 			<Case1Item Name='Alice' />
 		</Case1.Items>
 	</Case1>
-
+```
 Current model:
 ```csharp
 	public class Case1 //: AttachedPropertyStore
