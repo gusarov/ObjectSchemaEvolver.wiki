@@ -1,3 +1,5 @@
+## [NuGet](https://www.nuget.org/packages/OSE/)
+
 ## One sentence
 
 This lib allows you to create a mechanism of upgrading persistent storage up to current version and make it consistent with your current class layout.
