@@ -65,5 +65,6 @@ Upgrade evolver:
 ```
 How to use it:
 ```csharp
-	xaml = new Case1Evolver().UpgradeDatabaseXaml(_xaml);
+	xaml = new Case1Evolver().UpgradeDatabaseXaml(xaml);
+	var myModel = (Case1)XamlServices.Parse(xaml); // Just FYI: this is .Net services
 ```
